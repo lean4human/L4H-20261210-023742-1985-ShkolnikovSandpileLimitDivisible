@@ -19,7 +19,7 @@
           "value": "Divisibility requires a root of every positive integer degree for each given element. At a finite stage this asks for a root of its signed reflected image in a larger rectangle."
         },
         "zh": {
-          "statement": "在 Shkolnikov 定义的带符号反射嵌入下，矩形沙堆群的直极限是否可除？相应的有限阶段命题要求，对任意正整数 $p,q$、任意 $\\Gamma(p,q)$ 上的沙堆函数 $f$ 和任意正整数 $k$，存在正整数 $m,n$ 及 $\\Gamma(mp,nq)$ 上的沙堆函数 $g$，使得\n$$k\\,g=\\iota_{p,q}^{m,n}(f)。$$\n等式在 $\\mathbb Z^2$ 上逐点成立，$k\\,g$ 表示 $k$ 个 $g$ 之和。",
+          "statement": "在 Shkolnikov 定义的带符号反射嵌入下，矩形沙堆群的直极限是否可除？相应的有限阶段命题要求，对任意正整数 $p,q$、任意 $\\Gamma(p,q)$ 上的沙堆函数 $f$ 和任意正整数 $k$，存在正整数 $m,n$ 及 $\\Gamma(mp,nq)$ 上的沙堆函数 $g$，满足下式。\n\n$$k\\,g=\\iota_{p,q}^{m,n}(f)$$\n\n等式在 $\\mathbb Z^2$ 上逐点成立，$k\\,g$ 表示 $k$ 个 $g$ 之和。",
           "title": "Shkolnikov 的矩形沙堆群直极限可除性问题",
           "value": "可除性要求直极限中的每个给定元素都能按任意正整数倍数求根。在有限阶段，这等价于在适当放大的矩形中为该元素的带符号反射像求根。"
         }
@@ -31,8 +31,8 @@
         "locator": "§3, p. 10, first paragraph after Proposition 5, at “one may expect that it is a rational subtorus or a divisible group”. The model is in Remark 1, p. 3, and the rectangular maps are on pp. 7–8.",
         "path": "README.md",
         "prior_credit": "On p. 10, Shkolnikov credits Moritz Lang and Mikhail Shkolnikov’s Sandpile monomorphisms and limits (reference [7]) with showing that this limit contains elements of every finite order.",
-        "revision": "0f585d0fa19869e1f32c443419428c28820e04b2",
-        "sha256": "e92eaa091fca7477f06dab13b46e70966158b38bc5aaefb07db2d1c0b269ead5"
+        "revision": "38cf3c698f0958a92d1fcaa008ed3eb63fa815f4",
+        "sha256": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815"
       },
       "state": "preparing",
       "target_digest": "16a273e2fff90817bb724e3566221d5efdca0c0e8b8b87e177a5186900e5b184"
