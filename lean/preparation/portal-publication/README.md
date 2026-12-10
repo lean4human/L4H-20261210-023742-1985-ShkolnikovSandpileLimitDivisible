@@ -26,3 +26,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
     For $(x,y)\in\Gamma(mp,nq)$, put $i=\lfloor x/p\rfloor$ and $j=\lfloor y/q\rfloor$. Write $u_p(x)=x-ip$ for even $i$ and $u_p(x)=(i+1)p-x$ for odd $i$. Define $u_q(y)$ by the same rule using $q,y,j$. Then
     $$\iota_{p,q}^{m,n}(f)(x,y)=(-1)^{i+j} f(u_p(x),u_q(y)).$$
     The image function is zero off $\Gamma(mp,nq)$.
+
+## Source attribution
+
+Authors: Mikhail Shkolnikov
+
+Location: §3, p. 10, first paragraph after Proposition 5, at “one may expect that it is a rational subtorus or a divisible group”. The model is in Remark 1, p. 3, and the rectangular maps are on pp. 7–8.
+
+On p. 10, Shkolnikov credits Moritz Lang and Mikhail Shkolnikov’s Sandpile monomorphisms and limits (reference [7]) with showing that this limit contains elements of every finite order.
+
+Previous manuscript commit: `0f585d0fa19869e1f32c443419428c28820e04b2`
+
+## 中文题面
+
+在 Shkolnikov 定义的带符号反射嵌入下，矩形沙堆群的直极限是否可除？相应的有限阶段命题要求，对任意正整数 $p,q$、任意 $\Gamma(p,q)$ 上的沙堆函数 $f$ 和任意正整数 $k$，存在正整数 $m,n$ 及 $\Gamma(mp,nq)$ 上的沙堆函数 $g$，满足下式。
+
+$$k\,g=\iota_{p,q}^{m,n}(f)$$
+
+等式在 $\mathbb Z^2$ 上逐点成立，$k\,g$ 表示 $k$ 个 $g$ 之和。
