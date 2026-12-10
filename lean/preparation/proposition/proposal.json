@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $a,b$, set $\\Gamma(a,b)=((0,a)\\times(0,b))\\cap\\mathbb Z^2$.",
+      "id": "open-lattice-rectangle",
+      "lean_fragment": "def ShkolnikovSandpileTarget.InRect (p q : ℕ) (z : ℤ × ℤ) : Prop :=\n  0 < z.1 ∧ z.1 < p ∧ 0 < z.2 ∧ z.2 < q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sandpile function on $\\Gamma(a,b)$ is a function $h\\colon\\mathbb Z^2\\to\\mathbb R/\\mathbb Z$ that vanishes off $\\Gamma(a,b)$",
+      "id": "circle-and-zero-exterior",
+      "lean_fragment": "def ShkolnikovSandpileTarget.IsSandpile (p q : ℕ) (f : ℤ × ℤ → ShkolnikovSandpileTarget.T) : Prop :=\n  (∀ z, ¬ ShkolnikovSandpileTarget.InRect p q z → f z = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at every $(x,y)\\in\\Gamma(a,b)$,\n$$4h(x,y)=h(x-1,y)+h(x+1,y)+h(x,y-1)+h(x,y+1).$$",
+      "id": "strict-four-neighbor-harmonicity",
+      "lean_fragment": "    ∀ z, ShkolnikovSandpileTarget.InRect p q z →\n      (4 : ℤ) • f z = f (z.1 - 1, z.2) + f (z.1 + 1, z.2) + f (z.1, z.2 - 1) + f (z.1, z.2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $(x,y)\\in\\Gamma(mp,nq)$, put $i=\\lfloor x/p\\rfloor$ and $j=\\lfloor y/q\\rfloor$. Write $u_p(x)=x-ip$ for even $i$ and $u_p(x)=(i+1)p-x$ for odd $i$. Define $u_q(y)$ by the same rule using $q,y,j$.",
+      "id": "parity-folded-coordinates",
+      "lean_fragment": "def ShkolnikovSandpileTarget.unfold (p : ℕ) (x : ℤ) : ℤ :=\n  if (x / p) % 2 = 0 then x - (x / p) * p else (x / p + 1) * p - x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\iota_{p,q}^{m,n}(f)(x,y)=(-1)^{i+j} f(u_p(x),u_q(y)).$$\nThe image function is zero off $\\Gamma(mp,nq)$.",
+      "id": "signed-embedding",
+      "lean_fragment": "noncomputable def ShkolnikovSandpileTarget.embed (p q m n : ℕ)\n    (φ : ℤ × ℤ → ShkolnikovSandpileTarget.T) : ℤ × ℤ → ShkolnikovSandpileTarget.T := fun z =>\n  if ShkolnikovSandpileTarget.InRect (m * p) (n * q) z then\n    ((-1 : ℤ) ^ (z.1 / p + z.2 / q).toNat) •\n      φ (ShkolnikovSandpileTarget.unfold p z.1, ShkolnikovSandpileTarget.unfold q z.2)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the direct limit of rectangular sandpile groups under Shkolnikov’s signed reflection embeddings divisible? The equivalent finite-stage assertion is that for every pair of positive integers $p,q$, every sandpile function $f$ on $\\Gamma(p,q)$, and every positive integer $k$, there exist positive integers $m,n$ and a sandpile function $g$ on $\\Gamma(mp,nq)$ such that",
+      "id": "root-quantifiers",
+      "lean_fragment": "  ∀ p q : ℕ, 1 ≤ p → 1 ≤ q →\n    ∀ f : ℤ × ℤ → ShkolnikovSandpileTarget.T, ShkolnikovSandpileTarget.IsSandpile p q f →\n      ∀ k : ℕ, 1 ≤ k →\n        ∃ m n : ℕ, 1 ≤ m ∧ 1 ≤ n ∧\n          ∃ g : ℤ × ℤ → ShkolnikovSandpileTarget.T,\n            ShkolnikovSandpileTarget.IsSandpile (m * p) (n * q) g ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$k\\,g=\\iota_{p,q}^{m,n}(f).$$\nThe equality is pointwise on $\\mathbb Z^2$, and $k\\,g$ is the sum of $k$ copies of $g$.",
+      "id": "pointwise-root-equality",
+      "lean_fragment": "            ShkolnikovSandpileTarget.IsSandpile (m * p) (n * q) g ∧\n              k • g = ShkolnikovSandpileTarget.embed p q m n f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38cf3c698f0958a92d1fcaa008ed3eb63fa815f4",
+  "reading": {
+    "en": {
+      "contribution": "The target records the divisibility question as a finite-stage root equality in the strictly harmonic circle-valued model, using the signed rectangular embeddings of section 3.",
+      "credit": "Mikhail Shkolnikov raises the divisibility expectation after Proposition 5 in arXiv:2506.09912v3. The paper credits Moritz Lang and Mikhail Shkolnikov with the earlier finite-order result in reference [7]. The pinned TrureTuring declaration result is the formal proof citation for the registered divisibility assertion.",
+      "motivation": "Shkolnikov asks for the image of the direct limit of ordinary rectangular sandpile groups in the inverse limit of extended groups. Divisibility is one proposed property of this image and asks for a root of every positive degree of each element.",
+      "statement": "Is the direct limit of rectangular sandpile groups under Shkolnikov’s signed reflection embeddings divisible? The equivalent finite-stage assertion is that for every pair of positive integers $p,q$, every sandpile function $f$ on $\\Gamma(p,q)$, and every positive integer $k$, there exist positive integers $m,n$ and a sandpile function $g$ on $\\Gamma(mp,nq)$ such that\n$$k\\,g=\\iota_{p,q}^{m,n}(f).$$\nThe equality is pointwise on $\\mathbb Z^2$, and $k\\,g$ is the sum of $k$ copies of $g$.",
+      "title": "Shkolnikov’s divisibility question for the direct limit of rectangular sandpile groups"
+    },
+    "zh": {
+      "contribution": "本题用圆值严格调和函数表达通常的沙堆群，并用第 3 节的带符号矩形嵌入把可除性表达为某个有限阶段的逐点求根等式。",
+      "credit": "可除性设想由 Mikhail Shkolnikov 在 arXiv:2506.09912v3 命题 5 后提出。论文把每个有限阶都出现的进展归于文献 [7] 的 Moritz Lang 和 Mikhail Shkolnikov。固定 TrureTuring 声明 result 供引用为本题可除性断言的形式化证明。",
+      "motivation": "Shkolnikov 提出识别通常矩形沙堆群直极限在扩展沙堆群逆极限中的像。可除性是该像的一项预期性质，要求每个元素对任意正整数倍数都能求根。",
+      "statement": "在 Shkolnikov 定义的带符号反射嵌入下，矩形沙堆群的直极限是否可除？相应的有限阶段命题要求，对任意正整数 $p,q$、任意 $\\Gamma(p,q)$ 上的沙堆函数 $f$ 和任意正整数 $k$，存在正整数 $m,n$ 及 $\\Gamma(mp,nq)$ 上的沙堆函数 $g$，满足下式。\n\n$$k\\,g=\\iota_{p,q}^{m,n}(f)$$\n\n等式在 $\\mathbb Z^2$ 上逐点成立，$k\\,g$ 表示 $k$ 个 $g$ 之和。",
+      "title": "Shkolnikov 的矩形沙堆群直极限可除性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-023742-1985-ShkolnikovSandpileLimitDivisible",
+  "review_scope": {
+    "boundary_cases": "The source open rectangle excludes the geometric edges. The image vanishes on fold seams and off the destination rectangle. Unit side parameters give an empty source, while m=n=1 recovers the source identically and supplies a witness for k=1.",
+    "correspondence": {
+      "conclusion": "There are positive m and n and a sandpile g at the (mp,nq) stage whose pointwise k-fold sum is the signed image of f.",
+      "correspondence": "Represent the given element at (p,q) and a root class at some finite stage. Equality of their classes after multiplication by k supplies a common upper stage where the transported root has multiple equal to the image of f. Conversely a root at such a stage gives a root class in the direct limit.",
+      "definitions": "Remark 1 identifies the classical group with the circle-valued strict Laplacian kernel. Section 3 specifies open lattice rectangles and the forward signed reflection maps with zero extension.",
+      "hypotheses": "Positive p and q index the source rectangle, f belongs to its strict sandpile group, and k ranges over all positive integers.",
+      "reviewer": "site-review-VwNzZ71Ga7_5AhGcgPtTOWkHZPifVcuilosHDXzcNQ0",
+      "scope": "The registration concerns divisibility of the embedded direct limit. The full image identification and its proposed rational-subtorus description have their own coordinate in the source.",
+      "source_statement": "After Proposition 5, Shkolnikov proposes divisibility as a possible property of the image of the rectangular direct limit inside the inverse limit of extended sandpile groups."
+    },
+    "dependencies": "The correspondence uses Remark 1, the signed rectangular maps on pages 7–8, the elementary description of filtered colimit equality, and the direct-limit embedding described after Proposition 5.",
+    "domains": "The sides and multipliers are positive naturals. Sites are integer pairs, the function values are in the additive circle of period one, and the limiting system uses coordinatewise multiples.",
+    "nonvacuity": "The domain contains nonzero sandpiles, for example the quarter class at the sole vertex of Gamma(2,2). The root condition ranges over all positive multipliers for each such element.",
+    "preparer": "site-publication-38cf3c698f0958a92d1fcaa008ed3eb63fa815f4",
+    "reviewer": "site-review-VwNzZ71Ga7_5AhGcgPtTOWkHZPifVcuilosHDXzcNQ0",
+    "source_sha256": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815",
+    "target_digest": "16a273e2fff90817bb724e3566221d5efdca0c0e8b8b87e177a5186900e5b184"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Shkolnikov"
+    ],
+    "locator": "§3, p. 10, first paragraph after Proposition 5, at “one may expect that it is a rational subtorus or a divisible group”. The model is in Remark 1, p. 3, and the rectangular maps are on pp. 7–8.",
+    "path": "README.md",
+    "prior_credit": "On p. 10, Shkolnikov credits Moritz Lang and Mikhail Shkolnikov’s Sandpile monomorphisms and limits (reference [7]) with showing that this limit contains elements of every finite order.",
+    "revision": "38cf3c698f0958a92d1fcaa008ed3eb63fa815f4",
+    "sha256": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815"
+  },
+  "source_digest": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815",
+  "sources": {
+    "README.md": {
+      "sha256": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Instances.AddCircle.Real\n\nabbrev ShkolnikovSandpileTarget.T := AddCircle (1 : ℝ)\n\n/-- The lattice sites of the open rectangle with side parameters `p` and `q`. -/\ndef ShkolnikovSandpileTarget.InRect (p q : ℕ) (z : ℤ × ℤ) : Prop :=\n  0 < z.1 ∧ z.1 < p ∧ 0 < z.2 ∧ z.2 < q\n\n/-- Strict harmonicity for a circle-valued function with zero exterior. -/\ndef ShkolnikovSandpileTarget.IsSandpile (p q : ℕ) (f : ℤ × ℤ → ShkolnikovSandpileTarget.T) : Prop :=\n  (∀ z, ¬ ShkolnikovSandpileTarget.InRect p q z → f z = 0) ∧\n    ∀ z, ShkolnikovSandpileTarget.InRect p q z →\n      (4 : ℤ) • f z = f (z.1 - 1, z.2) + f (z.1 + 1, z.2) + f (z.1, z.2 - 1) + f (z.1, z.2 + 1)\n\n/-- The coordinate folded back into the original interval. -/\ndef ShkolnikovSandpileTarget.unfold (p : ℕ) (x : ℤ) : ℤ :=\n  if (x / p) % 2 = 0 then x - (x / p) * p else (x / p + 1) * p - x\n\nopen Classical in\n/-- The signed rectangular folding homomorphism, extended by zero. -/\nnoncomputable def ShkolnikovSandpileTarget.embed (p q m n : ℕ)\n    (φ : ℤ × ℤ → ShkolnikovSandpileTarget.T) : ℤ × ℤ → ShkolnikovSandpileTarget.T := fun z =>\n  if ShkolnikovSandpileTarget.InRect (m * p) (n * q) z then\n    ((-1 : ℤ) ^ (z.1 / p + z.2 / q).toNat) •\n      φ (ShkolnikovSandpileTarget.unfold p z.1, ShkolnikovSandpileTarget.unfold q z.2)\n  else 0\n\n/-- Each rectangular sandpile element has a root of every positive degree at a later stage. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, 1 ≤ p → 1 ≤ q →\n    ∀ f : ℤ × ℤ → ShkolnikovSandpileTarget.T, ShkolnikovSandpileTarget.IsSandpile p q f →\n      ∀ k : ℕ, 1 ≤ k →\n        ∃ m n : ℕ, 1 ≤ m ∧ 1 ≤ n ∧\n          ∃ g : ℤ × ℤ → ShkolnikovSandpileTarget.T,\n            ShkolnikovSandpileTarget.IsSandpile (m * p) (n * q) g ∧\n              k • g = ShkolnikovSandpileTarget.embed p q m n f\n",
+    "state": "preparing",
+    "target_digest": "16a273e2fff90817bb724e3566221d5efdca0c0e8b8b87e177a5186900e5b184"
+  },
+  "target_id": "proposition"
+}

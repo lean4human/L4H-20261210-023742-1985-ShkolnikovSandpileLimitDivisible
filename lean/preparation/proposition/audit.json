@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both end coordinates on either axis are excluded. If p or q equals one, the lattice rectangle is empty and its only sandpile is the zero function.",
+      "clause": "open-lattice-rectangle",
+      "conclusion": "The resulting site set is Γ(p,q) on page 7, and the very same predicate is instantiated with mp and nq for the larger rectangle.",
+      "definitions": "The four strict comparisons in InRect express the intersection of the open intervals (0,p) and (0,q) with the respective integer axes.",
+      "dependencies": "The integer comparisons coerce the natural upper bounds into integers, so the test also covers lattice coordinates outside the nonnegative quadrant.",
+      "hypotheses": "The ambient coordinates are integers. The target supplies the paper's positive side condition with natural side parameters and hypotheses 1 ≤ p and 1 ≤ q.",
+      "nonvacuity": "At p=q=2, the four inequalities select exactly the site (1,1).",
+      "quantifiers": "For each positive pair of side parameters, membership is tested separately at every integer lattice pair.",
+      "scope_and_credit": "Section 3, page 7, defines the open rectangular vertex set for Shkolnikov's signed rectangular maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points on geometric sides and all other exterior points have value zero. When a side is one, every lattice point is exterior.",
+      "clause": "circle-and-zero-exterior",
+      "conclusion": "The total function represents the circle-valued sandpile as a lattice function, with the source values used by the embedding at off-site arguments fixed to zero.",
+      "definitions": "The period-one AddCircle is ℝ/ℤ under addition. The first conjunct gives the unique zero extension of the restriction to the finite site set.",
+      "dependencies": "The guard binds the zero condition to the precise open rectangle. The scalar actions in IsSandpile and embed use the additive group of the same circle.",
+      "hypotheses": "The function takes circle values and the exterior test is the complement of InRect for the same side pair used in its harmonicity condition.",
+      "nonvacuity": "The quarter class at (1,1) in Γ(2,2), extended by zero, satisfies this conjunct and has zero reduced Laplacian.",
+      "quantifiers": "IsSandpile ranges over total functions on the integer lattice and requires vanishing at every point outside the chosen rectangle.",
+      "scope_and_credit": "Remark 1 supplies the ordinary sandpile group's circle model. Page 8 specifies extending the source function by zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A site next to the sink still has degree four, with each missing neighbor contributing its prescribed zero value. An empty rectangle has no center to test.",
+      "clause": "strict-four-neighbor-harmonicity",
+      "conclusion": "The term (4 : ℤ) • f z is the fourfold sum, and the neighbors differ from z by ±1 in exactly one of its two coordinates.",
+      "definitions": "With the exterior wired to the sink, the reduced square-lattice operator is the four-neighbor sum minus four times the central value. The equation sets that difference to zero in ℝ/ℤ.",
+      "dependencies": "The coefficient comes from the full square-lattice degree in the reduced Laplacian. The circle-valued equation uses zero values for all deleted sink entries.",
+      "hypotheses": "The equation assumes InRect for its center and uses the total, zero-extended function to evaluate all four coordinate shifts.",
+      "nonvacuity": "At the single site of Γ(2,2) the equation becomes 4h(1,1)=0, which the class of 1/4 satisfies.",
+      "quantifiers": "The second conjunct of IsSandpile imposes the equality at every site of the open rectangle, including sites adjacent to the wired sink.",
+      "scope_and_credit": "Remark 1 requires Laplacian vanishing throughout the graph's non-sink vertex set. Its graph boundary includes the vertices adjacent to the sink that still lie inside Γ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=ip, the branch for i sends the coordinate to 0 when i is even and to p when i is odd. Either is outside the open source interval, forcing the zero-extended value to vanish.",
+      "clause": "parity-folded-coordinates",
+      "conclusion": "Lean's unfold implements the two inverses, and embed applies it first to p and the horizontal coordinate and then to q and the vertical coordinate.",
+      "definitions": "For tile index i, inverting the map u ↦ ip+u gives x−ip when i is even. Inverting u ↦ (i+1)p−u gives (i+1)p−x when i is odd.",
+      "dependencies": "The parity test is remainder zero modulo two on the floor tile index. The floor and inverse formulas use the same divisor.",
+      "hypotheses": "Positive p and q and positive destination coordinates make the integer quotients agree with the floors written in both languages.",
+      "nonvacuity": "For p=3 in a doubled horizontal interval, x=1 folds to 1 on tile zero and x=4 folds to 2 on tile one.",
+      "quantifiers": "Each coordinate in the larger open rectangle determines its own tile index by division by the corresponding positive source side.",
+      "scope_and_credit": "The inverse coordinates on page 7 are the inverses of the translated and reflected maps written on page 8 after Table 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an internal seam the folded source value is zero. Across a single seam the two neighbors in the direction normal to the seam have opposite values, while the neighbors along it are zero. At intersecting seams all four neighbors are zero.",
+      "clause": "signed-embedding",
+      "conclusion": "On the rectangle the sign is positive when the tile parities agree and negative when they differ. This gives the forward homomorphism in the paper in the total-function representation.",
+      "definitions": "The guard selects Γ(mp,nq). Inside, embed evaluates the source at both folded coordinates and applies the integer scalar (−1) to the power i+j.",
+      "dependencies": "The map combines the same rectangle predicate, the two inverse tile formulas and the additive integer action. Shkolnikov's monomorphism supplies the transitions on sandpile groups.",
+      "hypotheses": "Inside the guard both tile indices are nonnegative, so toNat preserves their sum. The exterior value is defined directly as zero.",
+      "nonvacuity": "The first tile has sign +1 and folds both coordinates identically, so restriction to Γ(p,q) recovers f. For m=n=1 the zero-extended functions agree everywhere.",
+      "quantifiers": "The transition for any positive m,n acts on each source sandpile and is evaluated at every lattice point of the destination stage's zero extension.",
+      "scope_and_credit": "The signed formula is the map from G(Γ(p,q)) to G(Γ(mp,nq)) on pages 7–8. Page 9 identifies folds as the zero entries of the associated matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit side parameters and k=1 are in scope. The same stage is admissible via m=n=1, which witnesses degree one with g=f.",
+      "clause": "root-quantifiers",
+      "conclusion": "The existential g ranges over functions on the same lattice with the same circle codomain and is required to be a sandpile at the chosen stage (mp,nq).",
+      "definitions": "The stage order is coordinatewise divisibility of the side pair. Each stage above (p,q) has sides (mp,nq) for positive integer factors.",
+      "dependencies": "Any pair of finite stages has a common upper stage given by coordinatewise common multiples. This permits representatives of the source and an arbitrary root to be compared.",
+      "hypotheses": "The source membership and the positivity of p,q,k precede the existential witnesses, which are allowed to depend on the whole input.",
+      "nonvacuity": "On Γ(2,2) the input can be the nonzero quarter class and k=4. The original stage cannot witness this root since its elements are killed by four.",
+      "quantifiers": "For every positive p,q and every f satisfying the source predicate, each positive k can have its own positive m,n and witness g.",
+      "scope_and_credit": "The claim of divisibility concerns the image of the ordinary rectangular direct limit in Shkolnikov's paragraph after Proposition 5. That image is isomorphic to the direct limit by the stated embedding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outside Γ(mp,nq) both sides are zero. At an internal seam the right side is zero and the Lean equation imposes k • g(z)=0 there.",
+      "clause": "pointwise-root-equality",
+      "conclusion": "The function equality gives the displayed pointwise identity by evaluation, and pointwise equalities give the function equality by extensionality.",
+      "definitions": "The natural scalar k on the function type acts pointwise, with its value at a site given by the sum of k copies of the circle value of g.",
+      "dependencies": "If [g₀] is a root in the direct limit, transport it to an upper stage where the classes of k • g₀ and f agree as representatives. Conversely, applying the stage map into the direct limit to a finite-stage equality produces a root of [f].",
+      "hypotheses": "At the destination stage g satisfies IsSandpile. The right side is the forward signed transition applied to the given source f at that same stage.",
+      "nonvacuity": "For the quarter-class source and k=4, the first tile's image still has value 1/4 at (1,1), so the required equation tests a nonzero value.",
+      "quantifiers": "The one witness g for each admissible input must satisfy the equality at every lattice site simultaneously.",
+      "scope_and_credit": "The equation is the finite-stage form of the divisibility expectation. The paper credits [7] with existence of all finite orders, and the pinned TrureTuring result provides a candidate for the registered root assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fde78738b442c44474f8d14edc2c5c853f2d67303f34807c94c6bdcafa3e8ad",
+  "repository": "lean4human/L4H-20261210-023742-1985-ShkolnikovSandpileLimitDivisible",
+  "reviewer_operation": "site-review-VwNzZ71Ga7_5AhGcgPtTOWkHZPifVcuilosHDXzcNQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven audited clauses cover the open lattice vertex set, the period-one circle and zero exterior, the four-neighbor reduced Laplacian, both inverse tile coordinates, the signed transition and its zero extension, the quantifier order and destination membership, and the sitewise root equation. Remark 1, section 3 on pages 7–8, and the paragraph after Proposition 5 give respectively the group model, its transitions, and the divisibility question for the image of the direct limit. If that image is divisible, the embedding identifies it with the direct limit and gives a root class for each source class and k. Choose a finite representative of the root class and pass both representatives to an upper stage where the two classes agree after multiplying the root by k. That stage has sides mp,nq with positive m,n. Conversely every limit class has a finite representative and the finite-stage equation gives its root on mapping to the limit. The ordinary inverse-limit torsion question in the same paragraph is the dual reformulation. The proposed rational-subtorus description concerns image identification.",
+  "source_digest": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815",
+  "target_id": "proposition"
+}
