@@ -24,6 +24,30 @@
           "value": "可除性要求直极限中的每个给定元素都能按任意正整数倍数求根。在有限阶段，这等价于在适当放大的矩形中为该元素的带符号反射像求根。"
         }
       },
+      "review": {
+        "boundary_cases": "The source open rectangle excludes the geometric edges. The image vanishes on fold seams and off the destination rectangle. Unit side parameters give an empty source, while m=n=1 recovers the source identically and supplies a witness for k=1.",
+        "correspondence": {
+          "conclusion": "There are positive m and n and a sandpile g at the (mp,nq) stage whose pointwise k-fold sum is the signed image of f.",
+          "correspondence": "Represent the given element at (p,q) and a root class at some finite stage. Equality of their classes after multiplication by k supplies a common upper stage where the transported root has multiple equal to the image of f. Conversely a root at such a stage gives a root class in the direct limit.",
+          "definitions": "Remark 1 identifies the classical group with the circle-valued strict Laplacian kernel. Section 3 specifies open lattice rectangles and the forward signed reflection maps with zero extension.",
+          "hypotheses": "Positive p and q index the source rectangle, f belongs to its strict sandpile group, and k ranges over all positive integers.",
+          "reviewer": "site-review-VwNzZ71Ga7_5AhGcgPtTOWkHZPifVcuilosHDXzcNQ0",
+          "scope": "The registration concerns divisibility of the embedded direct limit. The full image identification and its proposed rational-subtorus description have their own coordinate in the source.",
+          "source_statement": "After Proposition 5, Shkolnikov proposes divisibility as a possible property of the image of the rectangular direct limit inside the inverse limit of extended sandpile groups."
+        },
+        "dependencies": "The correspondence uses Remark 1, the signed rectangular maps on pages 7–8, the elementary description of filtered colimit equality, and the direct-limit embedding described after Proposition 5.",
+        "domains": "The sides and multipliers are positive naturals. Sites are integer pairs, the function values are in the additive circle of period one, and the limiting system uses coordinatewise multiples.",
+        "evidence": {
+          "audit_sha256": "a3a0712354cfb24d647159f38557f86886ce3d0ecd125a27fd13794c41d32f94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fde78738b442c44474f8d14edc2c5c853f2d67303f34807c94c6bdcafa3e8ad"
+        },
+        "nonvacuity": "The domain contains nonzero sandpiles, for example the quarter class at the sole vertex of Gamma(2,2). The root condition ranges over all positive multipliers for each such element.",
+        "preparer": "site-publication-38cf3c698f0958a92d1fcaa008ed3eb63fa815f4",
+        "reviewer": "site-review-VwNzZ71Ga7_5AhGcgPtTOWkHZPifVcuilosHDXzcNQ0",
+        "source_sha256": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815",
+        "target_digest": "16a273e2fff90817bb724e3566221d5efdca0c0e8b8b87e177a5186900e5b184"
+      },
       "source": {
         "authors": [
           "Mikhail Shkolnikov"
@@ -34,7 +58,7 @@
         "revision": "38cf3c698f0958a92d1fcaa008ed3eb63fa815f4",
         "sha256": "5d1aeffed7fc5fc1dbd5c1c28961a0cbf12096c04a33a1ceebbf1a971ea7d815"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16a273e2fff90817bb724e3566221d5efdca0c0e8b8b87e177a5186900e5b184"
     }
   }
